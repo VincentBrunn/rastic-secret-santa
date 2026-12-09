@@ -270,7 +270,7 @@ dialog::backdrop{background:rgba(70,2,12,.84)}
   <form class="dlg" id="cdForm" autocomplete="off">
     <h2 id="cdH"></h2>
     <p>Enter the code Vincent sent you. It only opens your own tag, so check you tapped the right name.</p>
-    <div><label for="cdInput">Your code</label><input type="text" id="cdInput" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="14" placeholder="XXXX-XXXX"></div>
+    <div><label for="cdInput">Your code</label><input type="text" id="cdInput" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" placeholder="Your code"></div>
     <p class="err" id="cdErr" role="alert"></p>
     <div class="dlgbtns"><button class="btn" id="cdGo" type="submit">Unwrap my person</button><button class="btn quiet" id="cdCancel" type="button">Go back</button></div>
   </form>
@@ -450,7 +450,7 @@ if (typeof module !== 'undefined') module.exports = SS;
 (function () {
 'use strict';
 var NAMES = ['Vincent', 'Ying', 'Sebastian', 'Emily', 'Gavin', 'Moriah', 'Kenn', 'Ada'];
-var SEALED = {"v":3,"salt":"7O0YJeq3yWZjSNm/+ef29Q==","iter":{"code":20000,"pass":40000},"tags":{"vincent":"OqhCtN78/NpPLJAp8MQcGXoenCq3WJgQAEtpL+1qXOjOPiyweX/eekGVk00=","ying":"VlE4X/G+WhxVcIKCiGzfCTgU9nlT6WZta9mpvL9yqQh4nxeoXiPVO8m8Ks0=","moriah":"pKDc312OW5muSCQKGLOLCLL08RDmDRWwVKUgXb+E3XGu87VbLZhGoGjIHZU=","emily":"BHn6qdQTfuvZwOnkO1GZj+PFaqD4ZbUurAj2oIXMeglFcvMVB0Jkzbwt0F0=","sebastian":"QNpTQPoEJv5RXC48ksMli3IqfDZibMQsktjK0r9fy6JRROTakIWuBlCgxBs=","gavin":"InT9p6iEJpkzK0ggeUMZO89tvwo1O4YVTPY3HhTdSpf9mYgwRO2xmIYg9wE=","ada":"jWKvXEQKVNn85NFp0cu7vtbKm5wH2+2ltNDuibdU3sYHvw7fWHY5m2QfPSQ=","kenn":"WhhEBux48KQ8kxKyHJt9rAuUOWVB9yQURD2ATzE5yw6jvnF3wFVcDt6iaW4="},"master":"O6BoUVP5W8gsLcP6c/AOz6SmOaOVyye+9HbavliHmcDHnXyno3bR43MCblZktasDb3nwZnLgA8DE048j5BXDOEgQU7njlTMqUwUeEA52upjvLKlPs6DR9KpMG+Ji9vmSJPc3sGGenvjPbzV6J1nAkDmShZSBhgkluQVT3q1SPtDLWu6j0Ct+XkOpHQVrK7yWJ4SXmQdyE+YufE9mB/yR7jRxrgKkAoLYa177TqCUx6kPdNllqzSwjbAkK9xrduaauIb8aejks2hyzZoscOKBoez4fAtqxbyecUnsr6tXf99QusKoDUwBgTnfqMwWMXnfXCYEMNNmVVSzCkTUXHBuT/gAPPNFDKIuYV8b5E/UqVDeGWraF9jXmNaAHPRLMCR0TGtP5tc4fPM6evEAcgLrWpuTCqf+n5tx/IUNHO+HbpG1EURLggrtSurA7Bs7y+ZPf73RNrUGKr2OnJwo","org":"353cf860c2bdd16042c56bbf0ad9a2e0bf97c7179cc02e077fdfc721be44e841"};
+var SEALED = {"v":3,"salt":"7O0YJeq3yWZjSNm/+ef29Q==","iter":{"code":20000,"pass":40000},"tags":{"vincent":"ujBzD7+67p0AoY5Jn98+ovMdMpjUcYTG8oGXXwGO3UOW1FUt2hmsNgPSM8Q=","ying":"d/dmmo2hssnUIWcUmv4i6BOTlEEwFk0JC48J9vs0ZlJzQwHp0tgarZnSPwI=","moriah":"OV6hixBCo63a8MPLY61WSW/hlCYHMSU4XVe85PETaMmyA+1lIJvbn99khKA=","emily":"wXuU28ClEVhfPsDvesTE5s617HpDmvgu8o3Se5a+JGgaBcf7W+/M0Iwhm2o=","sebastian":"ghC+ej85uNGhpkIR5cERa04LiunGahy2Z1Qs+ynXrHEPy+1J3uh4R/iJ0lM=","gavin":"Tj8/zkXHu7QJGH9XiNTgNbHGC/L7OfZ4svOCrYqQhhtb0oxhXFGesTIJs10=","ada":"k/y+A3npIMkGE2Z0BaVc7T/KgbgAMss4uZvxAEE6KBSZ+fOs7QOqPC54Ohs=","kenn":"ZGTA/xxIjBw/uAgtgSjxpwLqq7Kf2iCrMy4ZqvG08+sMLEaUrLNNIWs3VLk="},"master":"O6BoUVP5W8gsLcP6c/AOz6SmOaOVyye+9HbavliHmcDHnXyno3bR43MCblZktasDb3nwZnLgA8DE048j5BXDOEgQU7njlTMqUwUeEA52upjvLKlPs6DR9KpMG+Ji9vmSJPc3sGGenvjPbzV6J1nAkDmShZSBhgkluQVT3q1SPtDLWu6j0Ct+XkOpHQVrK7yWJ4SXmQdyE+YufE9mB/yR7jRxrgKkAoLYa177TqCUx6kPdNllqzSwjbAkK9xrduaauIb8aejks2hyzZoscOKBoez4fAtqxbyecUnsr6tXf99QusKoDUwBgTnfqMwWMXnfXCYEMNNmVVSzCkTUXHBuT/gAPPNFDKIuYV8b5E/UqVDeGWraF9jXmNaAHPRLMCR0TGtP5tc4fPM6evEAcgLrWpuTCqf+n5tx/IUNHO+HbpG1EURLggrtSurA7Bs7y+ZPf73RNrUGKr2OnJwo","org":"353cf860c2bdd16042c56bbf0ad9a2e0bf97c7179cc02e077fdfc721be44e841"};
 var SALT = SS.ub64(SEALED.salt);
 var DB_URL = "https://rastic-secret-santa-default-rtdb.firebaseio.com";
 var $ = function (id) { return document.getElementById(id); };
@@ -477,7 +477,7 @@ function derive(label, iters, onProgress) {
 }
 function openTag(name, code) {
   var k = key(name); code = normCode(code);
-  if (NAMES.map(key).indexOf(k) < 0 || code.length < 6 || code.length > 16) return Promise.resolve(null);
+  if (NAMES.map(key).indexOf(k) < 0 || code.length < 6 || code.length > 64) return Promise.resolve(null);
   return derive('code:' + k + ':' + code, SEALED.iter.code).then(function (dk) {
     var b = SS.open(dk, SS.ub64(SEALED.tags[k])), r = b ? SS.text(b).trim() : null;
     return r && NAMES.indexOf(r) >= 0 ? r : null;
@@ -899,7 +899,7 @@ $('cdForm').addEventListener('submit', function (ev) {
   ev.preventDefault();
   var n = pending, code = normCode($('cdInput').value);
   if (!n || checking) return;
-  if (code.length < 6) { $('cdErr').textContent = 'Enter the whole code, for example ABCD-2345.'; return; }
+  if (code.length < 6) { $('cdErr').textContent = 'Enter the whole code Vincent sent you.'; return; }
   checking = true; $('cdGo').disabled = true; $('cdErr').textContent = 'Checking...';
   openTag(n, code).then(function (r) {
     checking = false; $('cdGo').disabled = false;
